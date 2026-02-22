@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado: Fisiologia e Resistência Insulínica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f3f4f6; }
+        .option-btn { transition: all 0.2s ease-in-out; }
+        .option-btn.selected { border-color: #3b82f6; background-color: #eff6ff; }
+        .option-btn.correct { border-color: #10b981; background-color: #ecfdf5; color: #065f46; }
+        .option-btn.wrong { border-color: #ef4444; background-color: #fef2f2; color: #991b1b; }
+        .explanation-box { display: none; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-blue-800 text-white p-4 shadow-md">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">Simulado: Metabolismo & Endocrinologia</h1>
+            <span id="progress-text" class="text-sm font-medium bg-blue-700 py-1 px-3 rounded-full">Questão 1 / 25</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex items-start justify-center p-4 sm:p-6">
+        <div class="max-w-4xl w-full bg-white rounded-xl shadow-lg overflow-hidden">
+            
+            <!-- Quiz Container -->
+            <div id="quiz-container" class="p-6 sm:p-8">
+                <div class="mb-4">
+                    <span id="topic-title" class="text-sm font-bold text-blue-600 uppercase tracking-wider">Tópico</span>
+                </div>
+                
+                <h2 id="question-text" class="text-lg sm:text-xl font-semibold mb-6 leading-relaxed">Texto da questão</h2>
+
+                <div id="options-container" class="space-y-3 mb-8">
+                    <!-- Options will be injected here -->
+                </div>
+
+                <div class="flex justify-end">
+                    <button id="submit-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg shadow transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+                        Verificar Resposta
+                    </button>
+                    <button id="next-btn" class="hidden bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg shadow transition duration-200">
+                        Próxima Questão
+                    </button>
+                </div>
+
+                <!-- Explanation Box -->
+                <div id="explanation-container" class="explanation-box mt-8 p-6 bg-gray-50 border border-gray-200 rounded-lg">
+                    <h3 class="font-bold text-gray-700 mb-3 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Gabarito Comentado
+                    </h3>
+                    <div id="explanation-text" class="text-sm text-gray-700 space-y-3 leading-relaxed">
+                        <!-- Explanation will be injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Container -->
+            <div id="result-container" class="hidden p-8 text-center">
+                <h2 class="text-3xl font-bold text-blue-800 mb-4">Simulado Concluído!</h2>
+                <p class="text-xl mb-6">Sua pontuação final:</p>
+                <div class="text-5xl font-extrabold text-blue-600 mb-8"><span id="score">0</span> / 25</div>
+                <p id="result-message" class="text-gray-600 mb-8 max-w-lg mx-auto leading-relaxed"></p>
+                <button onclick="location.reload()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg shadow transition duration-200">
+                    Refazer Simulado
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white text-center py-4 text-sm mt-auto">
+        Simulado Preparatório - Fisiologia, Endocrinologia e Imunometabolismo
+    </footer>
+
+    <script>
+        const questionsData = [
+            // TÓPICO 1
+            {
+                topic: "TÓPICO 1: Fisiologia Endócrina e Homeostase Glicêmica",
+                text: "Um paciente de 45 anos, previamente hígido, comparece à UBS para exames de rotina. Após ingerir uma refeição rica em carboidratos simples, sua glicemia capilar atinge 165 mg/dL. Neste exato momento, nas células pancreáticas, ocorre uma cascata de eventos moleculares que culmina na secreção de um hormônio proteico. Sobre esse mecanismo celular de secreção, assinale a alternativa correta:",
+                options: [
+                    "A) A glicose penetra na célula endócrina primordialmente através do transportador GLUT-4, sofrendo fosforilação imediata.",
+                    "B) O aumento intracelular da razão ATP/ADP promove a abertura dos canais de potássio sensíveis ao ATP (K-ATP), gerando hiperpolarização celular.",
+                    "C) A despolarização da membrana plasmática, induzida pelo fechamento dos canais K-ATP, promove a abertura de canais de cálcio dependentes de voltagem.",
+                    "D) A elevação do cálcio intracelular inibe a exocitose das vesículas secretoras, atuando como um mecanismo de feedback negativo transiente.",
+                    "E) A síntese de pré-pró-insulina no retículo endoplasmático ocorre exclusivamente sob o estímulo da hiperglicemia, cessando por completo no estado basal."
+                ],
+                correctAnswer: 2,
+                explanation: "<strong>A) Incorreta.</strong> A glicose penetra nas células pancreáticas beta não por GLUT-4 (que é insulino-dependente no músculo/tecido adiposo), mas por meio do GLUT-2.<br><strong>B) Incorreta.</strong> O aumento de ATP promove o <em>fechamento</em> dos canais de potássio, não a abertura.<br><strong>C) Correta.</strong> Ao fechar os canais K-ATP, a saída de potássio cessa, despolarizando a membrana. Isso abre canais de cálcio voltagem-dependentes; o cálcio invade o citoplasma e ativa a exocitose da insulina.<br><strong>D) Incorreta.</strong> O aumento do cálcio é o gatilho final essencial para <em>promover</em> a exocitose, não inibi-la.<br><strong>E) Incorreta.</strong> A célula beta mantém uma síntese constitutiva basal. O estímulo hiperglicêmico dita fundamentalmente a liberação intensa (secreção), mas a síntese não cessa no jejum."
+            },
+            {
+                topic: "TÓPICO 1: Fisiologia Endócrina e Homeostase Glicêmica",
+                text: "Durante um plantão noturno, dá entrada na emergência um paciente de 28 anos, maratonista, apresentando sudorese fria, tremores e confusão mental após jejum prolongado associado a treino extenuante. A glicemia capilar é de 48 mg/dL. O organismo desse paciente está secretando ativamente um hormônio contrarregulador para reverter o quadro. Em relação à ação metabólica periférica desse hormônio no contexto clínico descrito, é correto afirmar:",
+                options: [
+                    "A) No fígado, o hormônio estimula inicialmente a gliconeogênese a partir da quebra imediata de lipídios em glicose pura.",
+                    "B) No tecido adiposo, ele inibe a lipase hormônio-sensível, evitando a liberação de ácidos graxos livres que poderiam causar cetoacidose.",
+                    "C) O hormônio atua diretamente no tecido adiposo promovendo a conversão direta de triglicerídeos circulantes em glicogênio de armazenamento local.",
+                    "D) No tecido adiposo, ocorre ativação da lipólise mediada pelo aumento do AMPc intracelular, gerando glicerol, que servirá de substrato para o fígado produzir nova glicose.",
+                    "E) Quando as reservas hepáticas de glicogênio se esgotam, o hormônio passa a inibir a oxidação de ácidos graxos para poupar energia."
+                ],
+                correctAnswer: 3,
+                explanation: "<strong>A) Incorreta.</strong> Lipídios não são bioquimicamente convertidos de forma pura e direta em glicose pelo glucagon.<br><strong>B) Incorreta.</strong> O glucagon não inibe; pelo contrário, ele <em>estimula</em> a lipase hormônio-sensível.<br><strong>C) Incorreta.</strong> O glucagon promove lipólise (catabolismo), não armazenamento em glicogênio.<br><strong>D) Correta.</strong> No tecido adiposo, o glucagon ativa a lipólise via receptor, aumentando o AMPc que ativa a lipase hormônio-sensível. Isso quebra os triglicerídeos, liberando ácidos graxos e glicerol livres. Esse glicerol circula até o fígado, sendo usado para a gliconeogênese sustentada.<br><strong>E) Incorreta.</strong> Quando o glicogênio é depletado, o hormônio <em>favorece</em> maciçamente a oxidação de ácidos graxos hepáticos."
+            },
+            {
+                topic: "TÓPICO 1: Fisiologia Endócrina e Homeostase Glicêmica",
+                text: "Paciente do sexo feminino, 52 anos, obesa e sedentária, relata letargia e poliúria. Exames revelam glicemia de jejum de 115 mg/dL e hemoglobina glicada de 6,1%. Ao avaliar a homeostase metabólica e o papel dos diferentes tecidos periféricos na captação e armazenamento dos nutrientes no período pós-prandial, a conduta fisiológica esperada é:",
+                options: [
+                    "A) O cérebro necessitar da translocação maciça de receptores GLUT-4 mediada pela insulina para garantir a captação adequada de glicose neuronal.",
+                    "B) O fígado exigir a presença do hormônio peptídico para permitir a entrada física da glicose através da membrana dos hepatócitos.",
+                    "C) No músculo esquelético, o estímulo anabólico favorecer a entrada de aminoácidos para a síntese proteica (actina e miosina), além de promover a captação de glicose via GLUT-4.",
+                    "D) No tecido adiposo, ocorrer estimulação intensa da lipólise para fornecer energia que acompanhe o processo de síntese de glicogênio.",
+                    "E) O tecido muscular inibir a síntese de lipídios a partir da glicose na presença de altos níveis do principal hormônio anabólico do corpo."
+                ],
+                correctAnswer: 2,
+                explanation: "<strong>A) Incorreta.</strong> Neurônios utilizam GLUT-1/GLUT-3 para captação basal, independentemente da insulina sistêmica.<br><strong>B) Incorreta.</strong> O fígado possui GLUT-2 bidirecional e independe da insulina para a passagem física transmembrana da glicose.<br><strong>C) Correta.</strong> A insulina no músculo impulsiona o anabolismo proteico através da estimulação robusta à entrada de precursores (aminoácidos) construtores contráteis, além da translocação do GLUT-4.<br><strong>D) Incorreta.</strong> No adipócito há profunda redução da lipólise mediada pela insulina para reter reservas.<br><strong>E) Incorreta.</strong> Em estado hiperinsulinêmico, o tecido muscular tem liberação para promover também a síntese intracelular de lipídios a partir do excedente glicêmico."
+            },
+            {
+                topic: "TÓPICO 1: Fisiologia Endócrina e Homeostase Glicêmica",
+                text: "Durante a investigação de um paciente com episódios recorrentes de hipoglicemia severa não justificada, a equipe cirúrgica identifica um tumor neuroendócrino na cauda do pâncreas. A análise anatomopatológica revela proliferação isolada de células produtoras do hormônio responsável por facilitar a entrada de glicose nas células periféricas (insulina). Com base na histologia das ilhotas de Langerhans saudáveis, qual é a proporção anatômica habitual das células que sofreram proliferação nesse paciente?",
+                options: [
+                    "A) Correspondem a 20-25% do total das células endócrinas da ilhota.",
+                    "B) Correspondem a 60-70% do total das células endócrinas da ilhota.",
+                    "C) Representam em torno de 5-10%, especializadas em produzir somatostatina.",
+                    "D) Constituem cerca de 1-5% e secretam o polipeptídeo pancreático.",
+                    "E) Representam até 80%, sendo responsáveis pela secreção do principal hormônio hiperglicemiante."
+                ],
+                correctAnswer: 1,
+                explanation: "<strong>A) Incorreta.</strong> Células alfa (produtoras de glucagon) somam 20-25%.<br><strong>B) Correta.</strong> As células beta pancreáticas, responsáveis pela insulina, são dominantes, representando 60 a 70% da constituição volumétrica das ilhotas funcionais saudáveis.<br><strong>C) Incorreta.</strong> Células delta (somatostatina) representam de 5 a 10%.<br><strong>D) Incorreta.</strong> Correspondem às células PP ou F.<br><strong>E) Incorreta.</strong> Percentual irreal para as células hiperglicemiantes (alfa)."
+            },
+            {
+                topic: "TÓPICO 1: Fisiologia Endócrina e Homeostase Glicêmica",
+                text: "Um nutrólogo discute com um residente sobre a orientação dietética para um paciente diabético, ressaltando a velocidade com que diferentes refeições alteram o controle metabólico. Considerando a fisiologia da absorção e seus reflexos hormonais, a afirmativa correta sobre a cinética dos nutrientes é:",
+                options: [
+                    "A) Alimentos com carboidratos simples provocam elevação gradual da glicemia, recrutando a via da glicogenólise de forma sustentada.",
+                    "B) A presença de fibras e proteínas em uma refeição retarda o esvaziamento gástrico, porém não interfere na curva de secreção hormonal pós-prandial.",
+                    "C) A lipase hormônio-sensível atinge seu pico de atividade máxima imediatamente após a ingestão de carboidratos refinados.",
+                    "D) O aumento do ATP intracelular nas ilhotas pancreáticas ocorre mais rapidamente após a ingestão de sacarose do que após a ingestão de leguminosas.",
+                    "E) A gliconeogênese hepática é o mecanismo ativado com maior intensidade durante o pico de absorção de carboidratos complexos."
+                ],
+                correctAnswer: 3,
+                explanation: "<strong>A) Incorreta.</strong> Carboidratos simples geram um salto glicêmico rápido, não gradual.<br><strong>B) Incorreta.</strong> Fibras e proteínas abrandam enormemente a resposta endócrina posterior.<br><strong>C) Incorreta.</strong> O pico de insulina induzido por carboidratos desliga (desfosforila) a enzima lipase sensível.<br><strong>D) Correta.</strong> A rápida digestibilidade da sacarose inunda o plasma e o GLUT-2 pancreático. A glicólise explode repentinamente elevando o ATP/ADP na célula beta muito mais rápido do que após a digestão compassada de leguminosas.<br><strong>E) Incorreta.</strong> Carboidratos complexos reduzem estresses hormonais e não induzem picos neogênicos no auge prandial."
+            },
+
+            // TÓPICO 2
+            {
+                topic: "TÓPICO 2: Vias Intracelulares, Disfunção Endotelial e Resistência",
+                text: "Em um simpósio de endocrinologia, apresenta-se um caso de resistência insulínica severa com acantose nigricans. O palestrante discorre sobre o bloqueio molecular da cascata de sinalização que impede a ação adequada do hormônio. O ponto-chave fisiopatológico que deflagra a resistência à insulina no ambiente intracelular é caracterizado predominantemente por:",
+                options: [
+                    "A) Falha genética na produção das subunidades alfa transmembrana do receptor hormonal.",
+                    "B) Hiperativação da via MAPK (mitogênica), que sequestra os substratos da cascata energética.",
+                    "C) Mudança no padrão de fosforilação intracelular, com predomínio de fosforilação em serina/treonina nas proteínas IRS, inibindo o recrutamento da PI3K.",
+                    "D) Ausência de autofosforilação em resíduos de tirosina no domínio citosólico extracelular do receptor.",
+                    "E) Hiperativação induzida da enzima GSK3, que bloqueia diretamente a translocação das vesículas de GLUT-4."
+                ],
+                correctAnswer: 2,
+                explanation: "<strong>A) Incorreta.</strong> A resistência metabólica inicia nas etapas intracelulares, não por ausência primária da subunidade alfa.<br><strong>B) Incorreta.</strong> A via MAPK afeta a mitogênese, não sequestra mecanicamente a cascata energética.<br><strong>C) Correta.</strong> O bloqueio inflamatório lipotóxico desvia a fosforilação natural do IRS. Kinases inflamatórias fosforilam resíduos em serina e treonina, cegando o recrutamento da PI3K e abortando a sinalização para o GLUT-4.<br><strong>D) Incorreta.</strong> A quinase reside na subunidade beta citoplasmática interior, não na extracelular.<br><strong>E) Incorreta.</strong> O substrato GSK3 inibe a sintase de glicogênio na privação, e a insulina normalmente o inibe."
+            },
+            {
+                topic: "TÓPICO 2: Vias Intracelulares, Disfunção Endotelial e Resistência",
+                text: "No seguimento laboratorial de um paciente de 60 anos com obesidade central e hipertensão, observa-se microalbuminúria e sinais de retinopatia diabética inicial. O mecanismo fisiopatológico comum que conecta a hiperglicemia crônica à lesão microvascular observada nos rins e na retina deste paciente envolve:",
+                options: [
+                    "A) A redução maciça na via do poliol, causando desidratação osmótica intraneuronal.",
+                    "B) A glicação não enzimática de proteínas, formando os produtos finais de glicação avançada (AGEs), que tornam os vasos mais rígidos e prejudicam a função endotelial.",
+                    "C) A conversão excessiva e direta de AGEs em óxido nítrico, gerando vasodilatação tóxica generalizada.",
+                    "D) O acúmulo de sorbitol restrito ao ambiente extracelular, poupando células que não dependem do transporte mediado pela insulina.",
+                    "E) A inibição crônica e persistente da proteína quinase C e a drástica redução na geração de radicais livres vasculares."
+                ],
+                correctAnswer: 1,
+                explanation: "<strong>A) Incorreta.</strong> Ocorre fluxo excessivo (e não redução) na via do poliol, causando estresse osmótico.<br><strong>B) Correta.</strong> O pilar lesivo vascular da hiperglicemia crônica reside na glicação não enzimática irreversível de proteínas (formando AGEs). Estes tornam os vasos enrijecidos, fibróticos e com disfunção endotelial, afetando os capilares renais (microalbuminúria) e retinianos.<br><strong>C) Incorreta.</strong> AGEs <em>reduzem</em> severamente a biodisponibilidade e ação do óxido nítrico.<br><strong>D) Incorreta.</strong> O sorbitol se acumula intracelularmente.<br><strong>E) Incorreta.</strong> Há <em>ativação</em> da PKC e tempestade de radicais livres oxidativos."
+            },
+            {
+                topic: "TÓPICO 2: Vias Intracelulares, Disfunção Endotelial e Resistência",
+                text: "Paciente de 55 anos com DM2 mal controlado apresenta dor em queimação e perda de sensibilidade em \"bota e luva\", além de disfunção erétil e constipação. O exame neurológico sugere polineuropatia sensitivo-motora e autonômica. A base etiopatogênica que melhor explica as alterações nos nervos periféricos deste paciente é:",
+                options: [
+                    "A) A captação neuronal de glicose dependente de insulina através do GLUT-4, seguida de hipertrofia da bainha de mielina.",
+                    "B) A entrada excessiva de glicose nos neurônios por transportadores independentes, ocorrendo desvio para a via do poliol com formação de sorbitol, estresse osmótico e isquemia da vasa nervorum.",
+                    "C) O espessamento da membrana basal secundário à deficiência completa de mio-inositol circulante hepático.",
+                    "D) O aumento da biodisponibilidade de óxido nítrico na microcirculação neural, gerando roubo de fluxo sanguíneo.",
+                    "E) A apoptose restrita às células de Schwann, poupando a estrutura axonal mitocondrial."
+                ],
+                correctAnswer: 1,
+                explanation: "<strong>A) Incorreta.</strong> Captação neuronal é independente de insulina e não causa hipertrofia da mielina.<br><strong>B) Correta.</strong> Neurônios absorvem glicose independentemente de insulina. O excesso de glicose desvia para a via do poliol gerando sorbitol (estresse osmótico). Somado a isso, ocorre espessamento isquemiante da *vasa nervorum* (hipóxia obstrutiva), levando à neuropatia periférica descrita.<br><strong>C) Incorreta.</strong> A deficiência de mio-inositol é local (tecidual neural) e não a causa única estrutural.<br><strong>D) Incorreta.</strong> Danos isquêmicos suprimem a vasomotricidade local e abatem o óxido nítrico.<br><strong>E) Incorreta.</strong> Vias apoptóticas degeneram irreversivelmente axônios e mitocôndrias em conjunto."
+            },
+            {
+                topic: "TÓPICO 2: Vias Intracelulares, Disfunção Endotelial e Resistência",
+                text: "Ao avaliar o tecido adiposo visceral de um paciente com IMC de 38 kg/m², um estudo encontra \"crown-like structures\". Esse achado morfológico correlaciona-se com resistência insulínica sistêmica. As \"crown-like structures\" representam funcionalmente:",
+                options: [
+                    "A) Adipócitos hipertróficos cercados por macrófagos M2 produtores de IL-10, indicando perfil anti-inflamatório.",
+                    "B) Ninhos de proliferação vascular garantindo normóxia e alta sensibilidade tecidual ao hormônio peptídico.",
+                    "C) Células imunes, predominantemente macrófagos M1, circundando adipócitos em apoptose ou mortos, perpetuando secreção de citocinas inflamatórias.",
+                    "D) Acúmulos de linfócitos T regulatórios responsáveis pela secreção de adiponectina.",
+                    "E) Ilhotas de gordura ectópica intramiofibrilar que bloqueiam o tráfego de vesículas de transporte de glicose."
+                ],
+                correctAnswer: 2,
+                explanation: "<strong>A) Incorreta.</strong> Macrófagos M2 e IL-10 representam tecido saudável e magro, o oposto do encontrado.<br><strong>B) Incorreta.</strong> Na obesidade há hipóxia relativa local limitante, não normóxia hipervascular.<br><strong>C) Correta.</strong> É a marca patognomônica do tecido obeso inflamado. Macrófagos pró-inflamatórios (M1) cercam adipócitos mortos por hipóxia, formando um anel (\"coroa\"). Eles perpetuam a secreção crônica de citocinas inflamatórias como TNF-alfa e IL-6.<br><strong>D) Incorreta.</strong> Linfócitos infiltrativos são nocivos nesse contexto, sem estímulo regulatório benéfico.<br><strong>E) Incorreta.</strong> Essa estrutura ocorre no estroma adipocitário visceral, e não ectópico no músculo."
+            },
+            {
+                topic: "TÓPICO 2: Vias Intracelulares, Disfunção Endotelial e Resistência",
+                text: "No fígado saudável, a ligação da insulina ativa a via PI3K e a AKT (PKB). Em um fígado de paciente obeso com resistência à insulina, essa via está comprometida. Quais são os efeitos intracelulares esperados pela ativação plena da AKT em condições normais de sensibilidade?",
+                options: [
+                    "A) Fosforilação e ativação da enzima GSK3, promovendo a degradação acelerada da glicogênio-sintase.",
+                    "B) Fosforilação e inibição dos fatores de transcrição FOXO, reduzindo a expressão de genes da gliconeogênese.",
+                    "C) Inibição direta do complexo mTORC1, resultando no bloqueio da síntese proteica.",
+                    "D) Bloqueio dos fatores SREBP, impedindo a lipogênese a partir do excesso de carboidratos hepáticos.",
+                    "E) Ativação robusta da cascata MAPK via Ras-Raf, responsabilizando-se pelo metabolismo da glicose basal."
+                ],
+                correctAnswer: 1,
+                explanation: "<strong>A) Incorreta.</strong> A AKT *inibe* a enzima GSK3, o que desinibe e *ativa* a sintase de glicogênio.<br><strong>B) Correta.</strong> A AKT ativada fosforila os fatores de transcrição FOXO, o que os inativa e impede sua translocação ao núcleo. Isso reduz drasticamente a transcrição das enzimas gliconeogênicas, freando a produção hepática indesejada de glicose.<br><strong>C) Incorreta.</strong> A AKT *ativa* o complexo mTORC1, impulsionando a síntese proteica.<br><strong>D) Incorreta.</strong> A AKT *favorece* a ação dos fatores SREBP, promovendo lipogênese.<br><strong>E) Incorreta.</strong> A via metabólica glicídica é mediada pela PI3K/AKT, não pela via mitogênica (MAPK/Ras-Raf)."
+            },
+
+            // TÓPICO 3
+            {
+                topic: "TÓPICO 3: Eixo SNC-Intestino e Obesidade",
+                text: "Durante uma pesquisa sobre obesidade, estuda-se o núcleo arqueado (ARC) do hipotálamo. O estado crônico de superalimentação e o aumento dos níveis de mediadores inflamatórios sistêmicos provocam resistência central a hormônios. No circuito hipotalâmico, essa resistência altera as subpopulações neuronais gerando o seguinte efeito fenotípico:",
+                options: [
+                    "A) Ativação exacerbada dos neurônios POMC/CART, resultando em intensa saciedade.",
+                    "B) Inibição profunda dos neurônios orexigênicos NPY/AgRP, bloqueando receptores MC4R.",
+                    "C) Redução do estímulo inibitório sobre os neurônios NPY/AgRP pela insulina/leptina, levando ao aumento do drive orexigênico (fome).",
+                    "D) Modulação autonômica mediada pelo nervo vago que reduz bruscamente a gliconeogênese hepática.",
+                    "E) Destruição imune seletiva da microglia hipotalâmica, impedindo a sinalização da leptina no núcleo paraventricular."
+                ],
+                correctAnswer: 2,
+                explanation: "<strong>A & B) Incorretas.</strong> A doença inibe a via POMC (saciedade) e ativa a via NPY/AgRP (fome).<br><strong>C) Correta.</strong> Em condições normais, insulina e leptina freiam os neurônios NPY/AgRP (orexigênicos). Na inflamação e obesidade, ocorre resistência central: os receptores falham em ler os hormônios, removendo o \"freio\". Assim, os motores NPY/AgRP permanecem perpetuamente ativados, causando fome avassaladora e piorando o quadro metabólico.<br><strong>D) Incorreta.</strong> A disfunção central autonômica *aumenta* a gliconeogênese fútil hepática.<br><strong>E) Incorreta.</strong> A microglia é hiperativada e secreta citocinas nocivas, não destruída seletivamente."
+            },
+            {
+                topic: "TÓPICO 3: Eixo SNC-Intestino e Obesidade",
+                text: "Ao examinar a relação metabólica entre o cérebro e a homeostase periférica, deve-se compreender a demanda de substratos energéticos. A premissa neuroendócrina correta a respeito da interação metabólica cerebral é:",
+                options: [
+                    "A) A captação maciça de glicose no cérebro depende fundamentalmente da translocação do GLUT-4 mediada pela insulina.",
+                    "B) Os receptores insulínicos centrais agem primordialmente para \"abrir portas\" para a glicose neuronal pós-prandial.",
+                    "C) O cérebro capta glicose de modo majoritariamente independente da insulina via transportadores GLUT-1 e GLUT-3; o receptor insulínico atua em circuitos que controlam o apetite e o metabolismo.",
+                    "D) A ausência funcional de receptores insulínicos no núcleo arqueado protege contra quadros de lipotoxicidade.",
+                    "E) A hiperglicemia induz um bloqueio conformacional dos transportadores GLUT-3 corticais."
+                ],
+                correctAnswer: 2,
+                explanation: "<strong>A & B) Incorretas.</strong> Neurônios não dependem do GLUT-4 mediado pela insulina para a sua alimentação básica de glicose.<br><strong>C) Correta.</strong> Neurônios e tecido glial utilizam transportadores fixos (GLUT-1 e GLUT-3) que permitem o influxo de glicose de forma constante e insulino-independente. Os receptores de insulina que existem no cérebro (como no hipotálamo) não servem para nutrição energética da célula, mas sim como sensores hormonais para modular o apetite e comandos autonômicos sistêmicos.<br><strong>D) Incorreta.</strong> O ARC possui sensores vitais, sua ausência ou falha causa justamente a doença metabólica.<br><strong>E) Incorreta.</strong> Transportadores corticais não se auto-bloqueiam estruturalmente pela hiperglicemia."
+            },
+            {
+                topic: "TÓPICO 3: Eixo SNC-Intestino e Obesidade",
+                text: "Um paciente com doença hepática gordurosa não alcoólica (DHGNA) apresenta disbiose acentuada, com predomínio de Proteobacteria. O mecanismo fisiopatológico que conecta de forma direta a disbiose à sua resistência insulínica e inflamação sistêmica é:",
+                options: [
+                    "A) A conversão acentuada de fibras dietéticas em ácidos graxos de cadeia curta (SCFAs).",
+                    "B) O aumento da permeabilidade da barreira epitelial, permitindo o vazamento de lipopolissacarídeo (LPS) para a circulação, ativando receptores Toll-like (TLRs).",
+                    "C) A inibição na diferenciação de linfócitos Th1 intraepiteliais, reduzindo as citocinas inflamatórias.",
+                    "D) A produção massiva de peptídeo YY (PYY) pelas células de Paneth, levando a um íleo adinâmico.",
+                    "E) O aumento drástico na produção endógena de adiponectina pelas células do cólon."
+                ],
+                correctAnswer: 1,
+                explanation: "<strong>A) Incorreta.</strong> SCFAs são benéficos e geralmente reduzidos na disbiose.<br><strong>B) Correta.</strong> A disbiose danifica as junções apertadas (leaky gut), aumentando a permeabilidade intestinal. Isso permite a translocação de toxinas bacterianas como o LPS para a veia porta e circulação sistêmica. O LPS ativa receptores imunológicos TLRs no fígado e tecido adiposo, detonando tempestades de citocinas (TNF-a, IL-6) que bloqueiam os receptores de insulina sistêmicos.<br><strong>C) Incorreta.</strong> Acontece justamente a ativação agressiva de vias imunes inflamatórias.<br><strong>D) Incorreta.</strong> Não há relação direta com paralisação mecânica obstrutiva do trânsito.<br><strong>E) Incorreta.</strong> A adiponectina protetora diminui (e não é produzida pelo cólon)."
+            },
+            {
+                topic: "TÓPICO 3: Eixo SNC-Intestino e Obesidade",
+                text: "Em um ensaio clínico, analisa-se o uso de prebióticos focando nos ácidos graxos de cadeia curta (SCFAs) derivados da fermentação microbiana benéfica. Quando produzidos em concentrações fisiológicas no lúmen intestinal, os SCFAs:",
+                options: [
+                    "A) Promovem estresse do retículo endoplasmático nas células alfa pancreáticas.",
+                    "B) Inibem a liberação de incretinas, neutralizando a ação parassimpática gástrica.",
+                    "C) Estimulam as células enteroendócrinas a secretarem peptídeos bioativos, como o GLP-1 e o PYY, potencializando a saciedade e a secreção de insulina.",
+                    "D) Agem bloqueando o transportador vesicular AS160 no músculo esquelético.",
+                    "E) Interrompem a circulação entero-hepática dos ácidos biliares."
+                ],
+                correctAnswer: 2,
+                explanation: "<strong>A & B) Incorretas.</strong> Ação é totalmente benéfica; estimulam secreções incretínicas em vez de inibir ou estressar ilhotas.<br><strong>C) Correta.</strong> Os SCFAs (como butirato e propionato) ativam receptores específicos nas células 'L' endócrinas intestinais, promovendo a abundante secreção de GLP-1 e PYY. Estes entram na circulação, sinalizam saciedade no SNC e estimulam o pâncreas a secretar mais insulina de forma glicose-dependente.<br><strong>D) Incorreta.</strong> Não bloqueiam o AS160 miocítico.<br><strong>E) Incorreta.</strong> Interrupção e oclusão não são efeitos de SCFAs."
+            },
+            {
+                topic: "TÓPICO 3: Eixo SNC-Intestino e Obesidade",
+                text: "Ao dosar o perfil secretório do tecido adiposo de um indivíduo com obesidade central e resistência à insulina, espera-se uma alteração quantitativa dessas moléculas (adipocinas). O achado laboratorial característico e a sua ação prejudicada no paciente obeso é:",
+                options: [
+                    "A) Aumento dos níveis de adiponectina, resultando em menor ativação da AMPK.",
+                    "B) Redução dos níveis de leptina, falhando na estimulação hipotalâmica.",
+                    "C) Diminuição da adiponectina sérica; essa adipocina reduzida falha em exercer seus efeitos usuais de ativação da oxidação lipídica e sensibilização à insulina.",
+                    "D) Aumento da interleucina-10 (IL-10), acelerando o catabolismo muscular.",
+                    "E) Elevação drástica da adiponectina, estimulando hipertrofia ventricular esquerda."
+                ],
+                correctAnswer: 2,
+                explanation: "<strong>A & E) Incorretas.</strong> A adiponectina sofre <em>queda</em> na obesidade, não aumento.<br><strong>B) Incorreta.</strong> Ocorre resistência leptínica, o tecido adiposo massivo secreta *mais* leptina, mas o cérebro não responde a ela.<br><strong>C) Correta.</strong> A adiponectina é a principal adipocina protetora (anti-inflamatória e sensibilizadora de insulina). Na hipertrofia adipocitária visceral doente, sua produção despenca verticalmente, deixando de ativar a via AMPK oxidativa em tecidos periféricos.<br><strong>D) Incorreta.</strong> IL-10 é reguladora/anti-inflamatória, e seus níveis efetivos protetores estão prejudicados."
+            },
+
+            // TÓPICO 4
+            {
+                topic: "TÓPICO 4: Tratamento Farmacológico e Nutracêuticos",
+                text: "Uma paciente inicia tratamento com Tirzepatida, um 'twincretin' de ação agonista dupla GIP/GLP-1. O impacto sistêmico gerado pela molécula engloba múltiplas vias fisiológicas, EXCETO:",
+                options: [
+                    "A) Nas ilhotas pancreáticas, promove o aumento da secreção de insulina de forma glicose-dependente.",
+                    "B) No trato gastrointestinal, diminui a velocidade do esvaziamento gástrico, atenuando os picos pós-prandiais.",
+                    "C) No SNC, amplifica o drive de recompensa alimentar, mas induz náusea que limita a ingestão de forma aversiva tóxica.",
+                    "D) No tecido adiposo, a melhora sistêmica favorece a diminuição da lipólise excessiva tóxica.",
+                    "E) No fígado, auxilia na redução da gliconeogênese devido à queda no glucagon circulante."
+                ],
+                correctAnswer: 2,
+                explanation: "<strong>A, B, D, E) Incorretas (são efeitos verdadeiros).</strong> Refletem exatamente as ações incretínicas sistêmicas protetoras.<br><strong>C) Correta (é a Exceção).</strong> A droga NÃO amplifica o drive de fome. Pelo contrário, ela sinaliza fortemente no ARC hipotalâmico suprimindo e rebaixando o apetite instintivo voraz. O emagrecimento principal é por saciedade homeostática genuína regulada centralmente, não através de vômitos tóxicos contínuos aversivos paralisantes."
+            },
+            {
+                topic: "TÓPICO 4: Tratamento Farmacológico e Nutracêuticos",
+                text: "Em ratos diabéticos submetidos ao teste do labirinto aquático de Morris, o uso do agonista duplo GIP/GLP-1 melhorou o tempo de latência e aprendizagem. Do ponto de vista mecanicista neurológico, essa melhora cognitiva está associada à:",
+                options: [
+                    "A) Capacidade de induzir angiogênese maciça na microvasculatura pial.",
+                    "B) Restauração da sinalização intracelular dos receptores insulínicos hipocampais, reduzindo a neuroinflamação subjacente típica da resistência à insulina.",
+                    "C) Destruição química controlada das células gliais e astrócitos no SNC.",
+                    "D) Inibição sistêmica da secreção de BDNF.",
+                    "E) Estimulação direta e exclusiva dos neurônios NPY no núcleo paraventricular."
+                ],
+                correctAnswer: 1,
+                explanation: "<strong>A, C, D, E) Incorretas.</strong> Não causa hemorragias/angiogêneses piais, não destrói a importante glia nutritiva, não inibe o protetor BDNF, e não estimula núcleos exclusivos de fome fútil.<br><strong>B) Correta.</strong> O diabetes crônico gera inflamação tóxica que encharca as vias gliais e os neurônios do hipocampo (resistência à insulina central / \"diabetes tipo 3\"). O fármaco ao atenuar a lipotoxicidade e ativar receptores de GLP-1 centrais dissipa marcadores pró-inflamatórios locais. A sinalização insulínica neural volta ao normal, regenerando a fiação neuroplástica da fenda de membrana e melhorando ativamente o labirinto/aprendizado."
+            },
+            {
+                topic: "TÓPICO 4: Tratamento Farmacológico e Nutracêuticos",
+                text: "Um médico opta por prescrever uma sulfonilureia para um doente sem acesso fácil à farmácia, dado o baixo custo. A eficácia celular deste fármaco e seu principal risco repousam no fato de que ele atua:",
+                options: [
+                    "A) Bloqueando os transportadores intestinais de alfa-glicosidase.",
+                    "B) Sensibilizando os tecidos através da ativação direta da enzima AMPK miocítica.",
+                    "C) Ligando-se ao receptor na membrana da célula beta e fechando diretamente os canais K-ATP, independentemente da glicose, o que aumenta o risco de hipoglicemia severa.",
+                    "D) Antagonizando os canais de cálcio voltagem-dependentes, o que paralisa as vesículas.",
+                    "E) Modulando o eixo central de fome mimetizando incretinas."
+                ],
+                correctAnswer: 2,
+                explanation: "<strong>A) Incorreta.</strong> Mecanismo da acarbose.<br><strong>B) Incorreta.</strong> Mecanismo semelhante à metformina.<br><strong>C) Correta.</strong> Sulfonilureias são secretagogos. Elas se acoplam fisicamente à subunidade SUR1 do canal de potássio dependente de ATP e o fecham à força. Isso deflagra despolarização elétrica celular constante liberando insulina *mesmo na ausência de glicose* (estado de jejum). Por isso o altíssimo perigo de hipoglicemia severa e ganho ponderal adiposo anabólico indesejado.<br><strong>D & E) Incorretas.</strong> Não antagonizam cálcio nem atuam no SNC."
+            },
+            {
+                topic: "TÓPICO 4: Tratamento Farmacológico e Nutracêuticos",
+                text: "Sobre o mecanismo celular de um nutracêutico extraído da Berberis vulgaris (Berberina) associado à melhora do controle glicêmico, assinale a opção correta:",
+                options: [
+                    "A) Ativa intensamente a enzima AMPK ao inibir parcialmente o complexo I da cadeia mitocondrial, provocando elevação da razão AMP/ATP.",
+                    "B) Promove fechamento irrevogável dos poros de transição mitocondrial impedindo apoptose capilar.",
+                    "C) Desencadeia o acoplamento rápido da via MAPK hipertrofiando fibras brancas.",
+                    "D) Inibe primariamente a via da fosfodiesterase 3B no tecido adiposo visceral.",
+                    "E) Interrompe completamente o ciclo de Krebs estimulando anaerobiose letal."
+                ],
+                correctAnswer: 0,
+                explanation: "<strong>A) Correta.</strong> A berberina bloqueia sutilmente e parcialmente o fluxo elétrico do Complexo 1 mitocondrial celular. A queda de produção de ATP faz o citosol espirrar AMP como \"alerta\" de escassez (elevação da razão AMP/ATP). O sensor AMPK tecidual celular mestre acorda com o susto e age freando agressivamente vias inúteis e puxando o excedente circulante de glicose orgânica periférica, melhorando quadros resistivos glicêmicos e diminuindo a gliconeogênese.<br><strong>B, C, D, E) Incorretas.</strong> Fogem do mecanismo comprovado de modulação do estado mitocondrial basal e da indução secundária salutar e metabólica de AMPK."
+            },
+            {
+                topic: "TÓPICO 4: Tratamento Farmacológico e Nutracêuticos",
+                text: "A Berberina possui efeito hipolipemiante comprovado. Como este composto justifica mecanisticamente a redução isolada das lipoproteínas circulantes aterogênicas?",
+                options: [
+                    "A) Pela estimulação da degradação irreversível das apolipoproteínas B-100 recém-sintetizadas.",
+                    "B) Por atuar como uma resina sequestradora direta de ácidos biliares na luz intestinal terminal.",
+                    "C) Pela inibição absoluta e covalente da enzima HMG-CoA redutase em via sistêmica sistêmica.",
+                    "D) Pela elevação da lipoproteína lipase (LPL) estritamente nos plexos coroides cerebrais.",
+                    "E) Pelo aumento da expressão gênica e estabilidade do mRNA do receptor hepático de LDL (LDLR), mediado por vias como ERK e JNK."
+                ],
+                correctAnswer: 4,
+                explanation: "<strong>A, B, C, D) Incorretas.</strong> Não cliva proteínas, não age como resina entérica estática (como a colestiramina), não inibe a HMG-CoA agressivamente igual as estatinas miotóxicas severas, e não atua em vasos cerebrais centrais LPL puramente.<br><strong>E) Correta.</strong> A via clássica nutracêutica atua transcrevendo e robustecendo o receptor orgânico mestre celular LDLR dos hepatócitos hepáticos, estabilizando a fita de mRNA. Com hepatócitos cobertos de LDLR captadores plásticos vivos circulantes, há voraz captação e puxada da perigosa proteína LDL do lúmen venoso sistêmico, gerando queda direta laboratorial lipídica doente de soro circulante reativo e melhora cardiovascular associada."
+            },
+
+            // TÓPICO 5
+            {
+                topic: "TÓPICO 5: Fisiologia do Exercício, Miocinas e Metabolismo Muscular",
+                text: "Um estudo submeteu ratos obesos a apenas 15 dias de treinamento físico de força. Houve profunda melhora da sensibilidade à insulina sem alteração drástica no peso. O fenômeno imunometabólico microscópico no tecido adiposo que justifica os achados é:",
+                options: [
+                    "A) Senescência prematura das células T citotóxicas, produzindo anticorpos de bloqueio.",
+                    "B) Aumento numérico de fibroblastos, gerando um envoltório calcificado rígido.",
+                    "C) Reprogramação macrofágica local, ocorrendo redução da polarização de macrófagos pró-inflamatórios M1 e elevação de macrófagos M2, de perfil reparador.",
+                    "D) Paralisia aguda do retículo endoplasmático adipocitário que cessa a produção enzimática.",
+                    "E) Fusão celular induzida pelo estresse, criando adipócitos multinucleados imunes."
+                ],
+                correctAnswer: 2,
+                explanation: "<strong>A, B, D, E) Incorretas.</strong> São desfechos patológicos irreversíveis asfixiantes que não descrevem o curativo reator imunológico mecânico periférico formador e adaptativo vivo.<br><strong>C) Correta.</strong> Estudo mestre comprovou que o tecido adiposo obeso letal (dominado pelos agressores M1 coroas necróticas) recebe um pulso reativo químico protetor com apenas dias de atividade de carga. Ocorre o 'polarity switch' biológico: macrófagos agressivos M1 cedem abruptamente lugar aos reparadores limpos curativos M2 teciduais, limpando o lixo celular biológico e refazendo e restabelecendo as vias insulínicas mortas PI3K. A inflamação cede rapidamente independentemente da perda da balança física."
+            },
+            {
+                topic: "TÓPICO 5: Fisiologia do Exercício, Miocinas e Metabolismo Muscular",
+                text: "Um paciente diagnosticado com resistência severa à insulina ingressa em um programa de 8 semanas de Treinamento Intervalado de Alta Intensidade (HIIT). Sem grande perda de peso, ele normaliza glicemia e HbA1c. O estudo das fibras musculares pós-treinamento comprovaria como mecanismo celular adaptativo:",
+                options: [
+                    "A) Aumento isolado do número de placas motoras tornando as contrações reflexas altamente sensíveis.",
+                    "B) Incremento expressivo da capacidade oxidativa mitocondrial e melhora na via de sinalização da insulina, com aumento robusto da fosforilação de IRS, AKT e translocação do GLUT-4.",
+                    "C) Reposição volumétrica das organelas, gerando hipertrofia dependente do acúmulo hidrostático intramuscular.",
+                    "D) Bloqueio mecânico da cinase celular AMPK devido aos limiares de intensidade supramáxima.",
+                    "E) Transformação fenotípica de fibras brancas contráteis em tecido conectivo adiposo marrom termogênico atípico."
+                ],
+                correctAnswer: 1,
+                explanation: "<strong>A, C, D, E) Incorretas.</strong> Ganhos na placa neural, edemas aquosos reativos estáticos, bloqueios AMPK absurdos, ou metamorfoses mágicas fúteis fibrilares em tecidos pardos ectópicos contráteis irreais estriados não descrevem respostas metabólicas protetoras glicêmicas vitais testadas e observadas.<br><strong>B) Correta.</strong> O paciente salva a sua fiação basal esquelética celular pura. A cascata química da célula religa brutalmente. As enzimas IRS-1 reativas biológicas retomam sua fosforilação sadia em tirosinas sadias reativas; AKT desperta; AS160 transportadora celular reativa celular leva milhões de translocações puras exocitóticas GLUT-4 miocíticas de transmembranas do sarcolema ávidas para extrair glicoses periféricas fúteis circulantes letais independentes e livres da perda estética visual física isolada do paciente obeso sistêmico corporal tecidual."
+            },
+            {
+                topic: "TÓPICO 5: Fisiologia do Exercício, Miocinas e Metabolismo Muscular",
+                text: "O músculo esquelético atua como um órgão endócrino pela secreção de miocinas. Durante a contração, uma das citocinas produzidas atua sistemicamente de forma benéfica; paradoxalmente, a mesma molécula indica grave inflamação doente crônica quando liberada por adipócitos. A molécula descrita por sua \"dicotomia funcional\" é:",
+                options: [
+                    "A) Adiponectina.",
+                    "B) Irisina.",
+                    "C) Leptina.",
+                    "D) Interleucina-6 (IL-6).",
+                    "E) Miostatina."
+                ],
+                correctAnswer: 3,
+                explanation: "<strong>A, B, C, E) Incorretas.</strong> São moléculas ou exclusivamente adiposas ou primariamente benéficas (ou maléficas como a miostatina isolada inibitória celular reativa).<br><strong>D) Correta.</strong> A IL-6 tem comportamento formador bifásico paradoxal biológico notável puramente estudado translacional. Disparada aguda pelo esforço muscular miocítico isento biológico, ela age no citosol como um poderoso modulador saudável ativando demandas hepáticas reativas e oxidativas e atuando formadora inflamatória reversa curadora celular periférica. Contudo, jorrando das correntes mórbidas isquêmicas teciduais maciças letais das barrigas teciduais viscerais crônicas (\"Crown-like\"), essa IL-6 liga receptores destrutivos de vias hepáticas que \"chupam\" e envenenam o fluxo insulínico receptor, impondo quadros drásticos de morbidades obstrutivas e gliconeogêneses letais orgânicas sistêmicas periféricas."
+            },
+            {
+                topic: "TÓPICO 5: Fisiologia do Exercício, Miocinas e Metabolismo Muscular",
+                text: "O \"browning\" é o processo fisiológico em que áreas de tecido adiposo branco adotam características termogênicas (gordura bege). Qual miocina secretada pelo músculo ativo protagoniza essa mudança estrutural e metabólica sistêmica protetora?",
+                options: [
+                    "A) Polipeptídeo inibitório gástrico endógeno (GIP).",
+                    "B) Fator Neurotrófico Derivado do Cérebro (BDNF) livre.",
+                    "C) A Irisina, proveniente da clivagem da fibronectina transmembrana tipo III (FNDC5).",
+                    "D) Interleucina-10 (IL-10) de linhagem imune.",
+                    "E) O peptídeo derivado da transcrição estimulada pela cocaína (CART)."
+                ],
+                correctAnswer: 2,
+                explanation: "<strong>A, B, D, E) Incorretas.</strong> Respectivamente GIP é intestinal, BDNF neurogênico cerebral, IL-10 imune e CART central.<br><strong>C) Correta.</strong> Na contração vigorosa repetitiva de cargas puras orgânicas ativas sistêmicas musculares vitais isentas, a fibra rompe e cliva e solta fragmentos peptídeos FNDC5. Libera no soro a valiosa miocina Irisina metabólica orgânica reativa. Ela viaja ao depósito gorduroso branco apático estagnado adiposo obeso letal, reescrevendo o DNA gorduroso transiente para aumentar a transcrição proteica e enzimática de UCP-mitocondriais e fabricar estufas reativas bege de purificação energética, o lendário browning orgânico restaurador biológico celular biológico metabólico do tecido visceral obeso letal termogênico humano sadio biológico."
+            },
+            {
+                topic: "TÓPICO 5: Fisiologia do Exercício, Miocinas e Metabolismo Muscular",
+                text: "Dentre os peptídeos sinalizadores secretados pelo músculo contraído ('miocinas'), o responsável primordial pelas cascatas locais de plasticidade neurotrófica, neurogênese e sobrevivência neuronal no SNC, associado à melhora cognitiva é o/a:",
+                options: [
+                    "A) alfa-MSH clivado, que migra passivamente.",
+                    "B) Fator Neurotrófico Derivado do Cérebro (BDNF), cujo pico sérico reflete atividade contrátil periférica.",
+                    "C) Resistina miofibrilar ligada à miosina.",
+                    "D) Fator de Necrose Tumoral do tipo M1 macrofágico (TNF-alfa).",
+                    "E) Catecolamina epinefrina transiente."
+                ],
+                correctAnswer: 1,
+                explanation: "<strong>A, C, D, E) Incorretas.</strong> O alfa-MSH é residente endógeno central; Resistina agrava patologias obesas letalmente periféricas sistêmicas; o TNF necrosante é inflamatório mortal de isquemias reativas vitais teciduais; e adrenalina atua pontualmente vascular.<br><strong>B) Correta.</strong> O milagre biológico protetor antisenil e curativo psiquiátrico de leve espectro cerebral derivado da esteira e do exercício: ao contrair estiramentos reativos vitais teciduais físicos puros isolados reativos biológicos saudáveis biológicos contínuos reativos motores, as miofibrilas transbordam formadoras biológicas o BDNF. Ele escapa para o sangue livre, ultrapassa barreiras piais e rega os jardins corticais doentes atrofiados basais vitais isquêmicos do idoso senescente humano biológico do córtex e reescreve vias TrkB salvadoras do labirinto celular sináptico hipocampal reativo orgânico metabólico vivo inteligente sadio celular."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        // Elements
+        const topicTitle = document.getElementById('topic-title');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const submitBtn = document.getElementById('submit-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressText = document.getElementById('progress-text');
+        const explanationContainer = document.getElementById('explanation-container');
+        const explanationText = document.getElementById('explanation-text');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultContainer = document.getElementById('result-container');
+        const scoreText = document.getElementById('score');
+        const resultMessage = document.getElementById('result-message');
+
+        let selectedOptionIndex = null;
+
+        function loadQuestion() {
+            answered = false;
+            selectedOptionIndex = null;
+            const currentQ = questionsData[currentQuestionIndex];
+            
+            // UI Resets
+            progressText.innerText = `Questão ${currentQuestionIndex + 1} / ${questionsData.length}`;
+            topicTitle.innerText = currentQ.topic;
+            questionText.innerText = `${currentQuestionIndex + 1}. ${currentQ.text}`;
+            explanationContainer.style.display = 'none';
+            submitBtn.classList.remove('hidden');
+            nextBtn.classList.add('hidden');
+            submitBtn.disabled = true; // Wait for selection
+            
+            // Load Options
+            optionsContainer.innerHTML = '';
+            currentQ.options.forEach((opt, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-400 bg-white shadow-sm focus:outline-none';
+                button.innerHTML = opt;
+                button.onclick = () => selectOption(index);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function selectOption(index) {
+            if (answered) return;
+            selectedOptionIndex = index;
+            submitBtn.disabled = false;
+            
+            const buttons = optionsContainer.querySelectorAll('button');
+            buttons.forEach((btn, i) => {
+                if (i === index) {
+                    btn.classList.add('selected');
+                    btn.classList.remove('border-gray-200');
+                } else {
+                    btn.classList.remove('selected');
+                    btn.classList.add('border-gray-200');
+                }
+            });
+        }
+
+        function checkAnswer() {
+            if (selectedOptionIndex === null || answered) return;
+            answered = true;
+            
+            const currentQ = questionsData[currentQuestionIndex];
+            const buttons = optionsContainer.querySelectorAll('button');
+            
+            // Styling options based on correct/wrong
+            buttons.forEach((btn, i) => {
+                btn.disabled = true; // Disable further clicking
+                btn.classList.remove('selected', 'hover:border-blue-400');
+                
+                if (i === currentQ.correctAnswer) {
+                    btn.classList.add('correct');
+                } else if (i === selectedOptionIndex) {
+                    btn.classList.add('wrong');
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // Update Score
+            if (selectedOptionIndex === currentQ.correctAnswer) {
+                score++;
+            }
+
+            // Show explanation
+            explanationText.innerHTML = currentQ.explanation;
+            explanationContainer.style.display = 'block';
+
+            // Swap buttons
+            submitBtn.classList.add('hidden');
+            nextBtn.classList.remove('hidden');
+            
+            // Scroll to explanation smoothly
+            explanationContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questionsData.length) {
+                loadQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+            scoreText.innerText = score;
+            progressText.innerText = "Finalizado";
+            progressText.classList.replace('bg-blue-700', 'bg-green-600');
+            
+            let message = "";
+            let percentage = (score / questionsData.length) * 100;
+
+            if (percentage >= 90) {
+                message = "Espetacular! Seu domínio sobre vias fisiopatológicas e metabólicas está em nível de excelência. Você está muito preparado!";
+            } else if (percentage >= 70) {
+                message = "Muito bom! Você possui uma base forte em endocrinologia e fisiologia do exercício. Revise os detalhes finos do gabarito para gabaritar a prova.";
+            } else if (percentage >= 50) {
+                message = "Bom trabalho. A resistência insulínica envolve cascatas moleculares complexas. Revise o gabarito comentado para solidificar os conceitos.";
+            } else {
+                message = "A fisiologia celular exige bastante abstração molecular. Revise as questões com atenção aos detalhes e tente novamente!";
+            }
+            
+            resultMessage.innerText = message;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Event Listeners
+        submitBtn.addEventListener('click', checkAnswer);
+        nextBtn.addEventListener('click', nextQuestion);
+
+        // Initialize First Question
+        loadQuestion();
+
+    </script>
+</body>
+</html>
